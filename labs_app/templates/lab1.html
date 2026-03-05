@@ -1,0 +1,57 @@
+{% extends 'index.html' %}
+
+{% block title %}Лабараторная работа 1{% endblock title %}
+{% block page_name %}
+    <div class="ms-auto d-flex gap-2">
+        Лабараторная работа 1
+    </div>
+{% endblock %}
+{% block content %}
+<h1>Таблица</h1>
+<div class="content-area border-0 mx-auto">
+    <table class="border">
+        <tr class="border">
+            <td class="border">Логотип компании </td>
+            <td class="border">Название компании</td>
+            <td class="border" colspan="3">Баннер</td>
+        </tr>        
+        <tr>
+            <td class="border te" rowspan="6">Список основных разделов Сайта</td>
+            <td class="border" rowspan="5">Общая информация о компании</td>
+            <td colspan="3">Руководство компании</td>
+        </tr>
+        <tr >
+            <td>ФИО</td>
+            <td>Должность</td>
+            <td>Телефон</td>
+        </tr>
+
+        <tr>
+            <td>Иванов</td>
+            <td>Директор</td>
+            <td>1234</td>
+        </tr>
+
+        <tr>
+            <td>Петров</td>
+            <td>Зам.директора</td>
+            <td>5678</td>
+        </tr>
+        <tr>
+            <td>Сидоров</td>
+            <td>Гл.бухгалтер</td>
+            <td>8765</td>
+        </tr>
+        <tr class="border">
+            <td class="products border">Продукция компании</td>
+            <td class="address border" colspan="3">Адрес</td>
+        </tr>
+        <tr class="border">
+            <td class="counter border">Счетчик сайта</td>
+            <td class="analog-clock border">Часы аналоговые</td>
+            <td class="developer border" colspan="3">Сведения о разработчике</td>
+        </tr>
+    </table>
+</div>
+    
+{% endblock content %}
