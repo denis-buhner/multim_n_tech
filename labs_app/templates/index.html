@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="auto">
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> 
+    <title>{% block title %}Мультимедия и технологии{% endblock %}</title>
+    <script>
+        // Мгновенная проверка темы до отрисовки страницы
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        #sidebar { 
+            position: absolute;
+            top: 55px;
+            left: 55px;
+            width: 280px;
+            height: auto;
+            max-height: 80vh;
+            border-radius: 15px; 
+            z-index: 1050;
+            
+            transition: all 0.5s ease;
+            transform: scale(0);      
+            opacity: 0;               
+            transform-origin: top left;
+            pointer-events: none;     
+            
+            background-color: var(--bs-body-bg-rgb); /* Берем RGB основного фона темы */
+    background-color: rgba(var(--bs-body-bg-rgb), 0.75); /* Добавляем прозрачность */
+    
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* Адаптивная граница и тень */
+    border: 1px solid var(--bs-border-color-translucent);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    
+    color: var(--bs-body-color); /* Цвет текста подстроится сам */
+        }
+
+        #sidebar.show { 
+            transform: scale(1);      
+            opacity: 1;               
+            pointer-events: auto;     
+        }
+
+        /* Размытие фона сайта при открытии */
+        #content-area.blurred {
+            filter: blur(5px);
+            transition: filter 0.5s ease;
+        }
+        #content-area {
+            filter: blur(0px);
+            transition: filter 0.5s ease;
+        }
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 60px); /* Высота экрана минус навбар */
+        }
+
+        /* Добавь это, чтобы контент занимал всё место над футером */
+        #content-area > :first-child:not(footer) {
+            flex-grow: 1;
+        }
+        html, body, div, nav, aside, main, header, footer, p, h1, h2, h3, h4, h5, h6, span, label {
+            transition: background-color 0.5s ease, 
+                        color 0.5s ease, 
+                        border-color 0.5s ease, 
+                        box-shadow 0.5s ease,
+                        fill 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sticky-top border-bottom bg-body-tertiary px-3 d-flex align-items-center" style="height: 60px; z-index: 1100;">
+        <button type="button" id="sidebarCollapse" class="btn ms-left text-muted border-0 text-center btn btn-outline-secondary">
+            ⚙️
+        </button>
+        <div class="ms-auto d-flex gap-2">
+            {% block page_name %}{% endblock %}
+        </div>
+        <div class="ms-auto d-flex gap-2">
+            <button class="btn btn-outline-secondary" id="themeToggle"><span id="themeIcon">☀️</span></button>
+        </div>
+        <div id="sidebar" class="card p-3 shadow-lg">
+            <a href="/ " class="btn mb-2 text-light btn-outline-primary btn-primary w-100" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">Главная</a>
+            {% block sidebar %}{% endblock %}
+            <hr></hr>
+            <a href="https://github.com/denis-buhner" class="btn mb-2 text-muted btn-outline-secondary btn-outline-secondary w-100" target="_blank">GitHub</a>
+        </div>
+    </nav>
+
+    <main id="content-area" class="content-area">
+        <div class="page-content p-4">
+            {% block content %}{% endblock %}
+        </div>
+        <footer class="py-3 border-top bg-body-tertiary">
+            <div class="container-fluid text-center text-muted">
+                <span class="text-muted small">© 2026 denis-buhner. Все права защищены.</span>
+                {% block footer %}{% endblock %}
+            </div>
+        </footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"> </script>
+    <script>
+        document.getElementById('sidebarCollapse').addEventListener('click', (e) => {
+            e.stopPropagation(); // Чтобы клик по кнопке не закрывал меню сразу
+            document.getElementById('sidebar').classList.toggle('show');
+            document.getElementById('content-area').classList.toggle('blurred');
+        });
+
+        // Закрытие по клику вне меню (удобная фича)
+        document.addEventListener('click', (e) => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('show') && !sidebar.contains(e.target)) {
+                sidebar.classList.remove('show');
+                document.getElementById('content-area').classList.remove('blurred');
+            }
+        });
+    </script>
+    <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    // document.documentElement — это и есть твой тег <html>
+    const rootElement = document.documentElement;
+
+    const toLightPhases = ['🌑', '🌒', '🌓', '🌔', '☀️'];
+    const toDarkPhases = ['☀️', '🌖', '🌗', '🌘', '🌑'];
+
+    function animateMoon(newTheme) {
+        const isLight = newTheme === 'light';
+        const phases = isLight ? toLightPhases : toDarkPhases;
+        let i = 0;
+        
+        const interval = setInterval(() => {
+            themeIcon.innerText = phases[i];
+            i++;
+            if (i >= phases.length) clearInterval(interval);
+        }, 35);
+    }
+
+    themeToggle.addEventListener('click', function() {
+        // Берем текущую тему прямо из атрибута <html>
+        const currentTheme = rootElement.getAttribute('data-bs-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        rootElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        
+        animateMoon(newTheme);
+    });
+
+    // Установка правильной иконки при загрузке
+    window.addEventListener('DOMContentLoaded', () => {
+        const currentTheme = rootElement.getAttribute('data-bs-theme');
+        themeIcon.innerText = currentTheme === 'dark' ? '🌑' : '☀️';
+    });
+</script>
+</body>

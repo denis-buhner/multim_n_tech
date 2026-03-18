@@ -1,0 +1,21 @@
+{% extends 'index.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block page_name %}
+    <div class="ms-auto d-flex gap-2">
+        Кафедра информатики
+    </div>
+{% endblock %}
+
+{% block sidebar%}
+    {% include 'includes/sidebar_button.html' with url='/1' text='Лабараторная работа 1' %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="content-area title text-center mx-auto">
+        Главная
+    </div>
+</div>
+{% endblock %}
