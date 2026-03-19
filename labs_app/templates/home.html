@@ -13,9 +13,156 @@
 {% endblock %}
 
 {% block content %}
-<div class="row">
-    <div class="content-area title text-center mx-auto">
-        Главная
+
+<style>
+    .scroll-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.card-row {
+    display: flex;
+    gap: 16px;
+}
+
+.menu-card {
+    min-width: 300px; /* фикс ширины карточки */
+    flex: 0 0 auto;
+}
+.scroll_btn {
+    position: absolute;
+    top: 50%; /* по центру вертикали */
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(0,0,0,0.2);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.scroll_btn.left {
+    left: 25px;
+}
+
+.scroll_btn.right {
+    right: 25px;
+}
+</style>
+
+<div class="content-area border rounded p-3">
+
+    <!-- приветственная карточка -->
+    <div class="row">
+        <div class="col-md-6 mx-auto" style="min-height: 300px;">
+            <div class="card h-100 menu-card shadow border text-center p-3 justify-content-center" style="font-size: 1.5rem;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                <p class="card-text small text-muted">Кафедра информатики – это самая первая кафедра факультета прикладной информатики</p>
+            </div>
+        </div>
     </div>
+    <div class='position-relative mt-3'>            
+        <button class="scroll_btn left">‹</button>
+        <button class="scroll_btn right">›</button>
+        <div class="scroll-container position-relative h-100" id="scrollContainer">
+            <div class="card-row mt-3">
+                <div class="card menu-card shadow border text-center p-3 justify-content-center"  style="min-height: 200px;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                    <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                    {% include 'includes/standart_button.html' with url='/1' text='Лабараторная работа 1' %}
+                </div>
+                <div class="card menu-card shadow border text-center p-3 justify-content-center"  style="min-height: 200px;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                    <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                    {% include 'includes/standart_button.html' with url='/1' text='Лабараторная работа 1' %}
+                </div>
+                <div class="card menu-card shadow border text-center p-3 justify-content-center"  style="min-height: 200px;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                    <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                    {% include 'includes/standart_button.html' with url='/1' text='Лабараторная работа 1' %}
+                </div>
+                <div class="card menu-card shadow border text-center p-3 justify-content-center"  style="min-height: 200px;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                    <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                    {% include 'includes/standart_button.html' with url='/1' text='Лабараторная работа 1' %}
+                </div>
+                <div class="card menu-card shadow border text-center p-3 justify-content-center"  style="min-height: 200px;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
+                    <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
+                    {% include 'includes/standart_button.html' with url='/1' text='Лабараторная работа 1' %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- карусель карточек -->
+    
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('scrollContainer');
+    const btnLeft = document.querySelector('.scroll_btn.left');
+    const btnRight = document.querySelector('.scroll_btn.right');
+    const scrollAmount = 300; // px за один шаг
+
+    if (!container) {
+        console.error('❌ Контейнер #scrollContainer не найден!');
+        return;
+    }
+    if (!btnLeft || !btnRight) {
+        console.error('❌ Кнопки не найдены!', btnLeft, btnRight);
+        return;
+    }
+
+    console.log('✅ Контейнер и кнопки найдены');
+    console.log('container.scrollWidth:', container.scrollWidth);
+    console.log('container.clientWidth:', container.clientWidth);
+
+    function scrollCards(direction) {
+        console.log('--- scrollCards вызвана ---', direction);
+        console.log('Текущее scrollLeft:', container.scrollLeft);
+
+        let newScrollLeft = container.scrollLeft + direction * scrollAmount;
+
+        if (newScrollLeft >= container.scrollWidth - container.clientWidth) {
+            console.log('⚡ Достигнут конец, зацикливаем на 0');
+            newScrollLeft = 0;
+        } else if (newScrollLeft < 0) {
+            console.log('⚡ Достигнуто начало, зацикливаем на конец');
+            newScrollLeft = container.scrollWidth - container.clientWidth;
+        }
+
+        console.log('Новая позиция scrollLeft:', newScrollLeft);
+
+        container.scrollTo({
+            left: newScrollLeft,
+            behavior: 'smooth'
+        });
+    }
+
+    btnLeft.addEventListener('click', () => {
+        console.log('⬅️ Нажата кнопка влево');
+        scrollCards(-1);
+    });
+
+    btnRight.addEventListener('click', () => {
+        console.log('➡️ Нажата кнопка вправо');
+        scrollCards(1);
+    });
+
+    // Автопрокрутка
+    let autoScroll = setInterval(() => {
+        console.log('⏩ Автопрокрутка');
+        scrollCards(1);
+    }, 3000);
+
+    container.addEventListener('mouseenter', () => {
+        console.log('🛑 Наведение на контейнер - стоп автопрокрутка');
+        clearInterval(autoScroll);
+    });
+
+    container.addEventListener('mouseleave', () => {
+        console.log('▶️ Уход с контейнера - возобновляем автопрокрутку');
+        autoScroll = setInterval(() => scrollCards(1), 3000);
+    });
+});
+</script>
 {% endblock %}
