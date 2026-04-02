@@ -6,21 +6,43 @@
         Лабараторная работа 1
     </div>
 {% endblock %}
+
+{% block search %}
+    <form id="search" action="/" method="get" class="m-0"> 
+        <div class="input-group"> <input type="text" id="search-input" name="q" class="form-control form-control-sm"> 
+            <button type="submit" class="btn btn-outline-primary btn-sm">Искать</button> 
+        </div>
+    </form>
+{% endblock %}
+
 {% block content %}
+<style>
+    .table, .table td, .table th, .table tr {
+    transition: background-color 0.5s ease, 
+                color 0.5s ease, 
+                border-color 0.5s ease !important;
+}
+
+/* Если вы используете table-hover, нужно анимировать и эффект наведения */
+.table-hover tbody tr {
+    transition: background-color 0.3s ease;
+}
+</style>
 <h1>Таблица</h1>
-<div class="content-area border-0 mx-auto">
-    <table class="border table  table-hover">
-        <tr class="border">
-            <td class="border">Логотип компании </td>
-            <td class="border">Название компании</td>
-            <td class="border" colspan="3">Баннер</td>
-        </tr>        
+<div class="table-responsive">
+    <table class="table table-bordered table-hover m-0">
         <tr>
-            <td class="border" rowspan="6">Список основных разделов Сайта</td>
-            <td class="border" rowspan="5">Общая информация о компании</td>
-            <td colspan="3">Руководство компании</td>
+            <td>Логотип компании</td>
+            <td>Название компании</td>
+            <td colspan="3" class="text-center">Баннер</td>
         </tr>
-        <tr >
+        
+        <tr>
+            <td rowspan="6">Список основных разделов Сайта</td> <td rowspan="5">Общая информация о компании</td>
+            <td colspan="3" class="text-center">Руководство компании</td>
+        </tr>
+
+        <tr>
             <td>ФИО</td>
             <td>Должность</td>
             <td>Телефон</td>
@@ -37,27 +59,29 @@
             <td>Зам.директора</td>
             <td>5678</td>
         </tr>
+
         <tr>
             <td>Сидоров</td>
             <td>Гл.бухгалтер</td>
             <td>8765</td>
         </tr>
-        <tr class="border">
-            <td class="products border">Продукция компании</td>
-            <td class="address border" colspan="3">Адрес</td>
+
+        <tr>
+            <td class="products">Продукция компании</td>
+            <td class="address" colspan="3">Адрес</td>
         </tr>
-        <tr class="border">
-            <td class="counter border">Счетчик сайта</td>
-            <td class="analog-clock border">Часы аналоговые</td>
-            <td class="developer border" colspan="3">Сведения о разработчике</td>
+
+        <tr>
+            <td class="counter">Счетчик сайта</td>
+            <td class="analog-clock">Часы аналоговые</td>
+            <td class="developer" colspan="3">Сведения о разработчике</td>
         </tr>
     </table>
-</div>
-    
+</div>    
 {% endblock content %}
 
 {% block footer %}
 <div>
-        Я писька?
-    </div>
+    Лабараторная работа 1, самостоятельное задание
+</div>
 {% endblock %}

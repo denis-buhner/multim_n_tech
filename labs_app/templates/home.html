@@ -6,6 +6,15 @@
     <div class="ms-auto d-flex gap-2">
         Кафедра информатики
     </div>
+
+
+{% endblock %}
+{% block search %}
+    <form id="search" action="/" method="get" class="m-0"> 
+        <div class="input-group"> <input type="text" id="search-input" name="q" class="form-control form-control-sm"> 
+            <button type="submit" class="btn btn-outline-primary btn-sm">Искать</button> 
+        </div>
+    </form>
 {% endblock %}
 
 {% block sidebar%}
@@ -28,12 +37,12 @@
 }
 
 .menu-card {
-    min-width: 300px; /* фикс ширины карточки */
+    min-width: 300px;
     flex: 0 0 auto;
 }
 .scroll_btn {
     position: absolute;
-    top: 50%; /* по центру вертикали */
+    top: 50%;
     transform: translateY(-50%);
     z-index: 10;
     background: rgba(0,0,0,0.2);
@@ -51,19 +60,45 @@
 .scroll_btn.right {
     right: 25px;
 }
+.blur-card {
+    position: relative;
+    overflow: hidden;
+    border: none;
+}
+
+.blur-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    
+    background-image: url("/static/newplot.png");
+    background-size: cover;
+    background-position: center;
+    
+    filter: blur(3px);
+    transform: scale(1.1);
+    opacity: 0.6;
+    
+    z-index: 1;
+}
 </style>
 
 <div class="content-area border rounded p-3">
 
     <!-- приветственная карточка -->
-    <div class="row">
-        <div class="col-md-6 mx-auto" style="min-height: 300px;">
-            <div class="card h-100 menu-card shadow border text-center p-3 justify-content-center" style="font-size: 1.5rem;" data-tilt data-tilt-max="5" data-tilt-speed="200" data-tilt-glare data-tilt-max-glare="0.5">
-                <h5 class="card-title title-text">Кафедра информатики рада приветствовать Вас!</h5>
-                <p class="card-text small text-muted">Кафедра информатики – это самая первая кафедра факультета прикладной информатики</p>
+<div class="row">
+    <div class="col-md-6 mx-auto" style="min-height: 300px;">
+        <div class="card h-100 menu-card shadow border text-center justify-content-center blur-card" 
+             data-tilt data-tilt-max="5">
+            
+            <div class="card-body d-flex flex-column justify-content-center position-relative" style="z-index: 2;">
+                <h5 class="card-title" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Кафедра информатики рада приветствовать Вас!</h5>
+                <p class="card-text" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Кафедра информатики – это самая первая кафедра факультета прикладной информатики</p>
             </div>
+            
         </div>
     </div>
+</div>
     <div class='position-relative mt-3'>            
         <button class="scroll_btn left">‹</button>
         <button class="scroll_btn right">›</button>
@@ -163,6 +198,20 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('▶️ Уход с контейнера - возобновляем автопрокрутку');
         autoScroll = setInterval(() => scrollCards(1), 3000);
     });
+});
+</script>
+<script>
+document.getElementById('search').addEventListener('submit', function(e) {
+// 1. Останавливаем стандартную отправку формы
+e.preventDefault(); 
+
+// 2. Получаем значение из текстового поля
+const query = document.getElementById('search-input').value;
+
+// 3. Если поле не пустое, перенаправляем пользователя
+if (query.trim() !== "") {
+    window.location.href = "/" + encodeURIComponent(query);
+}
 });
 </script>
 {% endblock %}

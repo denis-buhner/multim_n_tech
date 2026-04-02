@@ -66,34 +66,42 @@
         #content-area > :first-child:not(footer) {
             flex-grow: 1;
         }
-        html, body, div, nav, aside, main, header, footer, p, h1, h2, h3, h4, h5, h6, span, label {
+        html,table, table-hover, body, div, nav, aside, main, header, footer, p, h1, h2, h3, h4, h5, h6, span, label, input, input-group {
             transition: background-color 0.5s ease, 
                         color 0.5s ease, 
                         border-color 0.5s ease, 
                         box-shadow 0.5s ease,
                         fill 0.5s ease;
         }
+        .form-control, #search-input {
+            transition: all 0.5s ease !important;
+        }
+        .btn{
+            box-shadow: 0 0px 30px rgba(0,0,0,0.15);
+        }
     </style>
 </head>
 <body>
     <nav class="sticky-top border-bottom bg-body-tertiary px-3 d-flex align-items-center" style="height: 60px; z-index: 1100;">
-        <button type="button" id="sidebarCollapse" class="btn ms-left text-muted border-0 text-center btn btn-outline-secondary">
+        <button type="button" id="sidebarCollapse" class="btn flex justify-content-start text-muted border-0 text-center btn btn-outline-secondary">
             ⚙️
         </button>
-        <div class="ms-auto d-flex gap-2">
+        <div class="position-absolute start-50 translate-middle-x gap-2">
             {% block page_name %}{% endblock %}
         </div>
-        <div class="ms-auto d-flex gap-2">
-            <button class="btn btn-outline-secondary" id="themeToggle"><span id="themeIcon">☀️</span></button>
-        </div>
-        <div id="sidebar" class="card p-3 shadow-lg">
-            <a href="/ " class="btn mb-2 text-light btn-outline-primary btn-primary w-100" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">Главная</a>
-            {% block sidebar %}{% endblock %}
-            <hr></hr>
-            <a href="https://github.com/denis-buhner" class="btn mb-2 text-muted btn-outline-secondary btn-outline-secondary w-100" target="_blank">GitHub</a>
+        <div style="flex: 1;" class="ms-auto d-flex justify-content-end align-items-center gap-2">
+            <div class="d-flex justify-content-end gap-2">
+                {% block search %}{% endblock %}
+            </div>
+            <button class="btn flex justify-content-start text-muted border-0 text-center btn btn-outline-secondary" id="themeToggle"><span id="themeIcon">☀️</span></button>
         </div>
     </nav>
-
+    <div id="sidebar" class="card p-3 shadow-lg">
+        <a href="/ " class="btn mb-2 text-light btn-outline-primary btn-primary w-100" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">Главная</a>
+        {% block sidebar %}{% endblock %}
+        <hr></hr>
+        <a href="https://github.com/denis-buhner/multim_n_tech" class="btn mb-2 text-muted btn-outline-secondary btn-outline-secondary w-100" target="_blank">GitHub</a>
+    </div>
     <main id="content-area" class="content-area">
         <div class="page-content p-4">
             {% block content %}{% endblock %}

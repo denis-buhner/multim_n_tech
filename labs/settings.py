@@ -80,7 +80,13 @@ DATABASES = {
     }
 }
 
+STATIC_URL = 'static/'
 
+# 2. Укажи Django, где искать папку static (ВАЖНО!)
+import os
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
